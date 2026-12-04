@@ -61,6 +61,7 @@ bonus:		${OBJS} ${OBJSBONUS}
 
 clean:
 			${RM} ${OBJS} ${OBJSBONUS}
+			$(MAKE) -C ./tests clean
 
 fclean: 	clean
 			${RM} ${NAME}
@@ -73,4 +74,7 @@ norminette:
 test:
 			cd ./tester && make && ./run_test
 
-.PHONY:		bonus all clean fclean re
+test-edge-cases: all
+			$(MAKE) -C ./tests run
+
+.PHONY:		bonus all clean fclean re test test-edge-cases
