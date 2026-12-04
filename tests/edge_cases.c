@@ -46,9 +46,21 @@ static int	test_memmove(void)
 	return (0);
 }
 
+static int	test_strnstr(void)
+{
+	const char	*text;
+
+	text = "abcdef";
+	if (ft_strnstr(text, "cd", 4) != text + 2)
+		return (1);
+	if (ft_strnstr(text, "cd", 3) != NULL)
+		return (1);
+	return (0);
+}
+
 int	main(void)
 {
-	if (test_calloc() || test_split() || test_memmove())
+	if (test_calloc() || test_split() || test_memmove() || test_strnstr())
 	{
 		printf("edge-case tests failed\n");
 		return (1);
