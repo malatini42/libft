@@ -74,7 +74,10 @@ norminette:
 test:
 			cd ./tester && make && ./run_test
 
-test-edge-cases: all
+test-large: all
+			$(MAKE) bonus
 			$(MAKE) -C ./tests run
 
-.PHONY:		bonus all clean fclean re test test-edge-cases
+test-edge-cases: test-large
+
+.PHONY:		bonus all clean fclean re test test-large test-edge-cases

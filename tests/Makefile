@@ -1,17 +1,18 @@
-NAME = edge_cases
-CC = clang
+NAME = libft_tests
+CC = cc
 CFLAGS = -Wall -Wextra -Werror
 LIBFT = ../libft.a
+SRCS = tester.c test_chars.c test_memory.c test_strings.c test_output.c test_lists.c
 
 all: $(NAME)
 
-$(NAME): edge_cases.c $(LIBFT)
-	$(CC) $(CFLAGS) -I../libft/include edge_cases.c $(LIBFT) -o $(NAME)
+$(NAME): $(SRCS) tester.h $(LIBFT)
+	$(CC) $(CFLAGS) -I../libft/include $(SRCS) $(LIBFT) -o $(NAME)
 
 run: all
 	./$(NAME)
 
 clean:
-	rm -f $(NAME)
+	rm -f $(NAME) edge_cases
 
 .PHONY: all run clean
