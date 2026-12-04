@@ -1,6 +1,8 @@
 NAME = libft_tests
-CC = cc
-CFLAGS = -Wall -Wextra -Werror
+ifeq ($(origin CC), default)
+CC = gcc
+endif
+CFLAGS ?= -Wall -Wextra -Werror
 LIBFT = ../libft.a
 SRCS = tester.c test_chars.c test_memory.c test_strings.c test_output.c test_lists.c
 

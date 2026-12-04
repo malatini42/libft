@@ -47,17 +47,25 @@ SRCSBONUS =	./libft/bonus/ft_lstnew.c \
 OBJSBONUS =	${SRCSBONUS:.c=.o}
 
 NAME =		libft.a
+ifeq ($(origin CC), default)
 CC =		gcc
-CFLAGS =	-Wall -Wextra -Werror -g3
+endif
+CFLAGS ?= 	-Wall -Wextra -Werror
+AR ?= 		ar
+ifeq ($(origin ARFLAGS), default)
+ARFLAGS =	rcs
+endif
 RM =		rm -f
 
 all: 		${NAME}
 
 $(NAME):	$(OBJS)
-			ar -rc $(NAME) $(OBJS)
+			$(AR) $(ARFLAGS) $(NAME) $(OBJS)
 
 bonus:		${OBJS} ${OBJSBONUS}
-			ar -rc ${NAME} ${OBJS} ${OBJSBONUS}
+			$(AR) $(ARFLAGS) $(NAME) ${OBJS} ${OBJSBONUS}
+
+${OBJS} ${OBJSBONUS}: libft/include/libft.h
 
 clean:
 			${RM} ${OBJS} ${OBJSBONUS}
