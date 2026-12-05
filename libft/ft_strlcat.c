@@ -24,12 +24,12 @@ size_t	ft_strlcat(char *dest, const char *src, size_t dstsize)
 	size_t	dest_length;
 	size_t	source_length;
 
-	if (dstsize == 0)
-		return (0);
 	j = 0;
-	dest_length = ft_strlen(dest);
+	dest_length = 0;
+	while (dest_length < dstsize && dest[dest_length])
+		dest_length++;
 	source_length = ft_strlen(src);
-	if (dstsize <= dest_length)
+	if (dest_length == dstsize)
 		return (source_length + dstsize);
 	while (src[j] && dstsize - 1 > dest_length + j)
 	{

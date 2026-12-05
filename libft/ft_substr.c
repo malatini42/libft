@@ -26,10 +26,10 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	if (!s)
 		return (NULL);
 	i = ft_strlen(s);
-	if (len > i)
-		len = i;
-	if (start > i)
+	if (start >= i)
 		len = 0;
+	else if (len > i - start)
+		len = i - start;
 	sub = (char *)malloc(sizeof(char) * (len + 1));
 	if (!sub)
 		return (NULL);

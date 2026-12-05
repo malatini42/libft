@@ -1,17 +1,29 @@
-name: norminette
+name: Norminette
 
 on:
   push:
-    branches: ['master']
+    branches: [master]
   pull_request:
-    branches: ['master']
+    branches: [master]
+
+permissions:
+  contents: read
 
 jobs:
-  norminette_job:
+  norminette:
+    name: Norminette 3
     runs-on: ubuntu-latest
-    name: norminette
     steps:
-      - uses: actions/checkout@v2
-      - uses: alexandregv/norminette-action@v3
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          flags: './libft'
+          python-version: '3.x'
+
+      - name: Install Norminette 3
+        run: python -m pip install norminette==3.3.60
+
+      - name: Check libft style
+        run: norminette ./libft
