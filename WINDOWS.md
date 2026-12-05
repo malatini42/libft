@@ -31,4 +31,4 @@ From the repository root in the Ubuntu terminal:
 make test-large
 ~~~
 
-The Linux CI workflow uses the same POSIX build environment as WSL. It checks compilation and the automated tests available for this project; graphical interaction still needs a local display.
+The Windows-hosted WSL GitHub Actions job installs the same Ubuntu environment, then compiles the project and runs its automated checks. For graphical projects it validates the build and non-graphical tests; opening a game window still requires WSLg or another configured X server.

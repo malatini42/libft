@@ -1,0 +1,35 @@
+name: Windows WSL build and tests
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-wsl:
+    name: Windows runner (Ubuntu 24.04 via WSL)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install Ubuntu 24.04 on WSL
+        uses: Ubuntu/WSL/.github/actions/wsl-install@c1984d32aea99733825250f86df5f9f6d7e284c3
+        with:
+          distro: Ubuntu-24.04
+      - name: Check out the exact commit inside WSL
+        uses: Ubuntu/WSL/.github/actions/wsl-checkout@c1984d32aea99733825250f86df5f9f6d7e284c3
+        with:
+          distro: Ubuntu-24.04
+          working-dir: ~/src/libft
+      - name: Build and run the project checks
+        uses: Ubuntu/WSL/.github/actions/wsl-bash@c1984d32aea99733825250f86df5f9f6d7e284c3
+        with:
+          distro: Ubuntu-24.04
+          working-dir: ~/src/libft
+          exec: |
+            set -euo pipefail
+            sudo apt-get update
+            sudo apt-get install --yes build-essential python3
+            git config --global core.autocrlf false
+            make test-large
