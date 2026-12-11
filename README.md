@@ -30,7 +30,7 @@ make norminette
 
 `make` construit `libft.a`. Le dépôt contient aussi des fonctions historiques supplémentaires (`ft_strcpy`, `ft_strstr`, `ft_strsplit`); elles ne font pas nécessairement partie de la version actuelle du sujet.
 
-`make test` compile et lance le testeur fourni. Son analyseur de code a été corrigé pour rester compatible avec Clang récent : l’ancienne condition utilisait `||`, ce qui rendait le test des accolades toujours vrai et déclenchait un avertissement traité comme une erreur. Elle utilise maintenant `&&`; le caractère passé à `isspace` est aussi converti en `unsigned char`, comme l’exige la fonction C pour éviter un comportement indéfini avec les octets non ASCII. Les workflows GitHub sont conservés, mais leur lancement est manuel pendant la suspension actuelle de la CI.
+`make test` compile et lance le testeur fourni. Son analyseur de code a été corrigé pour rester compatible avec Clang récent : l’ancienne condition utilisait `||`, ce qui rendait le test des accolades toujours vrai et déclenchait un avertissement traité comme une erreur. Elle utilise maintenant `&&`; le caractère passé à `isspace` est aussi converti en `unsigned char`, comme l’exige la fonction C pour éviter un comportement indéfini avec les octets non ASCII. Les workflows GitHub gardent leurs vérifications de compilation multi-système, de Norminette et de tests sur les PRs vers `master` et les pushes sur `master`.
 
 ## 📅 Repère historique
 
