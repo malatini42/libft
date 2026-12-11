@@ -1,26 +1,37 @@
-# Libft 📚
+# 🧰 libft — ma boîte à outils en C
 
-Libft 📚 2021-2022 (Common Core)
+> Recréer des briques essentielles de la bibliothèque C pour mieux comprendre ce qui se passe derrière les appels du quotidien.
 
-- Current Status : validated.
-- Result : 115% (maximum grade at validation date), use to pass all testers.
+![Illustration du projet libft](./libft.png)
 
-[Watch](https://youtu.be/Up4B6zOuE0k)
+## 🎯 Le défi
 
-Commands to run on macOS:
+Libft est l’un des premiers projets du Common Core de 42. L’objectif est de réimplémenter des fonctions de manipulation de chaînes, de mémoire, de conversions et d’écriture, puis de les regrouper dans une bibliothèque statique réutilisable.
+
+Ce travail apprend à raisonner sur les pointeurs, les tailles, les limites mémoire et les valeurs de retour. Il donne aussi un premier exercice concret de structuration d’un projet C avec un `Makefile` et des tests.
+
+## 🧠 Notions travaillées
+
+- chaînes terminées par `\0`, pointeurs et tableaux;
+- allocation et gestion de mémoire;
+- fonctions de chaînes et de caractères;
+- listes chaînées pour les fonctions bonus;
+- compilation d’une bibliothèque `.a`, règles de style et tests de cas limites.
+
+## 🛠️ Compiler et vérifier
+
+Depuis la racine du dépôt :
 
 ```sh
-# To run the project
 make
-
-# To run the tests
-make testers
-
-# To check the norminette
+make test
 make norminette
 ```
 
-Disclaimer : this project was validated some time ago. I updated it but it might still need some changes.
-At that time, the expected functions were different. The folder might include files that are not expected anymore.
+`make` construit `libft.a`. Le dépôt contient aussi des fonctions historiques supplémentaires (`ft_strcpy`, `ft_strstr`, `ft_strsplit`); elles ne font pas nécessairement partie de la version actuelle du sujet.
 
-<img width="680" alt="Capture d’écran 2023-10-03 à 15 33 27" src="https://github.com/malatinipro/libft/assets/77189438/cf5f6ea3-fc9c-4106-9251-44a54aa1e633">
+`make test` compile et lance le testeur fourni. Son analyseur de code a été corrigé pour rester compatible avec Clang récent : l’ancienne condition utilisait `||`, ce qui rendait le test des accolades toujours vrai et déclenchait un avertissement traité comme une erreur. Elle utilise maintenant `&&`; le caractère passé à `isspace` est aussi converti en `unsigned char`, comme l’exige la fonction C pour éviter un comportement indéfini avec les octets non ASCII. Les workflows GitHub gardent leurs vérifications de compilation multi-système, de Norminette et de tests sur les PRs vers `master` et les pushes sur `master`.
+
+## 📅 Repère historique
+
+Projet réalisé dans le cursus 42 en **2021–2022**. Le README d’origine indique une validation à **115 %** selon le barème de l’époque. Les sujets et exigences de 42 évoluent : ce résultat décrit cette version historique, pas la conformité au sujet actuel.
